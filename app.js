@@ -1,5 +1,5 @@
 const btn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
-btn.addEventListener('click',()=>nav.classList.toggle('open'));nav.addEventListener('click',()=>nav.classList.remove('open'));
+btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});nav.addEventListener('click',()=>{nav.classList.remove('open');btn.setAttribute('aria-expanded','false')});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 addEventListener('scroll',()=>{const h=document.documentElement;document.querySelector('.progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
